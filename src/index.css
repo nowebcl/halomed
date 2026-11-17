@@ -751,6 +751,13 @@ button {
   margin-top: 1.5px;
 }
 
+.treatment-medical-note {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #708A9F;
+  margin-top: 14px;
+}
+
 /* ================= ACOMPAÑAMIENTO REAL (EXPANDIDO / MÁS ORDENADO) ================= */
 .banner-acompanamiento-section {
   padding: 44px 0 72px 0;

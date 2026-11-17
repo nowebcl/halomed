@@ -371,12 +371,12 @@ const BENEFICIOS_ITEMS = [
   {
     icon: <Icons.ProHeart />,
     title: 'Mejor salud',
-    subtitle: 'metabólica'
+    subtitle: 'cardiovascular y metabólica'
   },
   {
     icon: <Icons.ProMoon />,
-    title: 'Mejor calidad',
-    subtitle: 'de sueño'
+    title: 'Mejor descanso',
+    subtitle: 'y calidad del sueño'
   },
   {
     icon: <Icons.ProShoe />,
@@ -386,7 +386,7 @@ const BENEFICIOS_ITEMS = [
   {
     icon: <Icons.ProSmile />,
     title: 'Más confianza',
-    subtitle: 'en ti'
+    subtitle: 'y bienestar personal'
   }
 ]
 
@@ -659,6 +659,52 @@ export default function App() {
         </div>
       </section>
 
+      {/* ================= BENEFICIOS SECTION (ICONOS PROFESIONALES) ================= */}
+      <section id="beneficios" className="beneficios-section">
+        <div className="container">
+          <div className="section-eyebrow-center">MÁS QUE UN NÚMERO EN LA BALANZA</div>
+          <h2 className="section-title-center beneficios-title">Beneficios que se sienten en tu día a día.</h2>
+
+          <div className="beneficios-grid">
+            {BENEFICIOS_ITEMS.map((item, idx) => (
+              <div
+                key={idx}
+                className={`beneficio-card ${activeBeneficio === idx ? 'is-active' : ''}`}
+                onMouseEnter={() => setActiveBeneficio(idx)}
+                onMouseLeave={() => setActiveBeneficio(null)}
+                onTouchStart={() => setActiveBeneficio(idx)}
+                onTouchEnd={() => setTimeout(() => setActiveBeneficio(null), 400)}
+                role="button"
+                tabIndex={0}
+                aria-label={`${item.title} ${item.subtitle}`}
+              >
+                <div className="beneficio-icon-circle">
+                  {item.icon}
+                  <span className="beneficio-pulse-ring" aria-hidden="true" />
+                </div>
+                <p className="beneficio-label">
+                  {item.title}
+                  <br />
+                  {item.subtitle}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="section-cta-center">
+            <button
+              type="button"
+              className="btn-navy-pill"
+              onClick={scrollToAgendamiento}
+            >
+              <Icons.Calendar />
+              <span>Agendar mi consulta médica</span>
+              <Icons.ArrowRight />
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* ================= SECCIÓN DE AGENDAMIENTO ONLINE (RESERVO) ================= */}
       <section id="agendamiento" className="agendamiento-section">
         <div id="agendar" className="anchor-offset" />
@@ -773,52 +819,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* ================= BENEFICIOS SECTION (ICONOS PROFESIONALES) ================= */}
-      <section id="beneficios" className="beneficios-section">
-        <div className="container">
-          <div className="section-eyebrow-center">MÁS QUE UN NÚMERO EN LA BALANZA</div>
-          <h2 className="section-title-center beneficios-title">Beneficios que se sienten en tu día a día.</h2>
-
-          <div className="beneficios-grid">
-            {BENEFICIOS_ITEMS.map((item, idx) => (
-              <div
-                key={idx}
-                className={`beneficio-card ${activeBeneficio === idx ? 'is-active' : ''}`}
-                onMouseEnter={() => setActiveBeneficio(idx)}
-                onMouseLeave={() => setActiveBeneficio(null)}
-                onTouchStart={() => setActiveBeneficio(idx)}
-                onTouchEnd={() => setTimeout(() => setActiveBeneficio(null), 400)}
-                role="button"
-                tabIndex={0}
-                aria-label={`${item.title} ${item.subtitle}`}
-              >
-                <div className="beneficio-icon-circle">
-                  {item.icon}
-                  <span className="beneficio-pulse-ring" aria-hidden="true" />
-                </div>
-                <p className="beneficio-label">
-                  {item.title}
-                  <br />
-                  {item.subtitle}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="section-cta-center">
-            <button
-              type="button"
-              className="btn-navy-pill"
-              onClick={scrollToAgendamiento}
-            >
-              <Icons.Calendar />
-              <span>Agendar mi consulta médica</span>
-              <Icons.ArrowRight />
-            </button>
-          </div>
-        </div>
-      </section>
-
       {/* ================= TRATAMIENTOS MÉDICOS SECTION ================= */}
       <section id="tratamientos" className="tratamientos-section">
         <div className="container">
@@ -854,7 +854,7 @@ export default function App() {
                 <div className="treatment-media-wrap">
                   <img
                     src="/images/med-fentermina.jpg"
-                    alt="Comprimido de Fentermina"
+                    alt="Caja de Sentis Fentermina"
                     className="treatment-product-img"
                   />
                 </div>
@@ -877,11 +877,11 @@ export default function App() {
                   <Icons.CheckCircleSolid />
                   <span>Apoya la pérdida de peso a corto plazo.</span>
                 </li>
-                <li>
-                  <Icons.CheckCircleSolid />
-                  <span>Tratamiento sujeto a evaluación y prescripción médica.</span>
-                </li>
               </ul>
+
+              <p className="treatment-medical-note">
+                Tratamiento sujeto a evaluación y prescripción médica.
+              </p>
 
               <button
                 type="button"
@@ -908,7 +908,7 @@ export default function App() {
                 <div className="treatment-media-wrap">
                   <img
                     src="/images/med-semaglutida.jpg"
-                    alt="Pluma inyectable de Semaglutida"
+                    alt="Caja y pluma inyectable de Ozempic Semaglutida"
                     className="treatment-product-img"
                   />
                 </div>
@@ -931,11 +931,11 @@ export default function App() {
                   <Icons.CheckCircleSolid />
                   <span>Favorece una pérdida de peso sostenida.</span>
                 </li>
-                <li>
-                  <Icons.CheckCircleSolid />
-                  <span>Tratamiento sujeto a evaluación y prescripción médica.</span>
-                </li>
               </ul>
+
+              <p className="treatment-medical-note">
+                Tratamiento sujeto a evaluación y prescripción médica.
+              </p>
 
               <button
                 type="button"
@@ -962,7 +962,7 @@ export default function App() {
                 <div className="treatment-media-wrap">
                   <img
                     src="/images/med-tirzepatida.jpg"
-                    alt="Pluma inyectable de Tirzepatida"
+                    alt="Caja y pluma inyectable de Mounjaro Tirzepatida"
                     className="treatment-product-img"
                   />
                 </div>
@@ -985,11 +985,11 @@ export default function App() {
                   <Icons.CheckCircleSolid />
                   <span>Favorece una reducción significativa del peso.</span>
                 </li>
-                <li>
-                  <Icons.CheckCircleSolid />
-                  <span>Tratamiento sujeto a evaluación y prescripción médica.</span>
-                </li>
               </ul>
+
+              <p className="treatment-medical-note">
+                Tratamiento sujeto a evaluación y prescripción médica.
+              </p>
 
               <button
                 type="button"
