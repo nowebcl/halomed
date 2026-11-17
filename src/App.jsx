@@ -497,6 +497,17 @@ export default function App() {
           </nav>
 
           <div className="nav-actions">
+            <a
+              href="https://wa.me/56923963400?text=Hola%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20tratamiento%20y%20agendamiento%20Halomed"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-nav-whatsapp nav-desktop-cta"
+              aria-label="Contactar por WhatsApp"
+            >
+              <Icons.WhatsAppSophisticated size={17} />
+              <span>WhatsApp</span>
+            </a>
+
             <button
               type="button"
               className="btn-navy-pill nav-desktop-cta"
@@ -505,6 +516,17 @@ export default function App() {
               <span>Agendar consulta</span>
               <Icons.ArrowRight />
             </button>
+
+            <a
+              href="https://wa.me/56923963400?text=Hola%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20tratamiento%20y%20agendamiento%20Halomed"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-mobile-whatsapp"
+              aria-label="WhatsApp"
+            >
+              <Icons.WhatsAppSophisticated size={15} />
+              <span>WhatsApp</span>
+            </a>
 
             <button
               type="button"
@@ -557,13 +579,13 @@ export default function App() {
             <div className="hero-eyebrow-pill">CONTROL DE PESO ONLINE</div>
 
             <h1 className="hero-title">
-              Un cambio real,
+              Controla tu peso, cuida tu salud.
               <br />
-              <span className="hero-title-accent">con apoyo médico.</span>
+              <span className="hero-title-accent">Con acompañamiento médico en cada etapa.</span>
             </h1>
 
             <p className="hero-subtitle">
-              Evaluación, tratamiento y seguimiento para que alcances tus objetivos de peso, de forma segura, cómoda y desde cualquier lugar de Chile.
+              Evaluación médica, tratamientos personalizados y seguimiento profesional para ayudarte a alcanzar tus objetivos de peso de manera segura desde cualquier lugar de Chile.
             </p>
 
             {/* Badges de características oficiales (en móvil apilados a la izquierda) */}
@@ -637,238 +659,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* ================= BENEFICIOS SECTION (ICONOS PROFESIONALES) ================= */}
-      <section id="beneficios" className="beneficios-section">
-        <div className="container">
-          <div className="section-eyebrow-center">MÁS QUE UN NÚMERO EN LA BALANZA</div>
-          <h2 className="section-title-center beneficios-title">Beneficios que se sienten en tu día a día.</h2>
-
-          <div className="beneficios-grid">
-            {BENEFICIOS_ITEMS.map((item, idx) => (
-              <div
-                key={idx}
-                className={`beneficio-card ${activeBeneficio === idx ? 'is-active' : ''}`}
-                onMouseEnter={() => setActiveBeneficio(idx)}
-                onMouseLeave={() => setActiveBeneficio(null)}
-                onTouchStart={() => setActiveBeneficio(idx)}
-                onTouchEnd={() => setTimeout(() => setActiveBeneficio(null), 400)}
-                role="button"
-                tabIndex={0}
-                aria-label={`${item.title} ${item.subtitle}`}
-              >
-                <div className="beneficio-icon-circle">
-                  {item.icon}
-                  <span className="beneficio-pulse-ring" aria-hidden="true" />
-                </div>
-                <p className="beneficio-label">
-                  {item.title}
-                  <br />
-                  {item.subtitle}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="section-cta-center">
-            <button
-              type="button"
-              className="btn-navy-pill"
-              onClick={scrollToAgendamiento}
-            >
-              <Icons.Calendar />
-              <span>Agendar mi consulta médica</span>
-              <Icons.ArrowRight />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= TRATAMIENTOS MÉDICOS SECTION ================= */}
-      <section id="tratamientos" className="tratamientos-section">
-        <div className="container">
-          <div className="tratamientos-header">
-            <div className="tratamientos-header-left">
-              <div className="section-eyebrow-left">TRATAMIENTOS MÉDICOS DISPONIBLES</div>
-              <h2 className="section-title-left">
-                Opciones de tratamiento según
-                <br />
-                tus necesidades.
-              </h2>
-            </div>
-            <div className="tratamientos-header-right">
-              <p>
-                Contamos con alternativas farmacológicas aprobadas y ampliamente utilizadas en el manejo del sobrepeso y la obesidad, siempre con indicación médica y seguimiento profesional.
-              </p>
-            </div>
-          </div>
-
-          <div className="tratamientos-cards-grid">
-            {/* Card 1: Fentermina */}
-            <div className="treatment-card">
-              <div className="treatment-card-top">
-                <div className="treatment-card-meta">
-                  <div className="treatment-icon-badge">
-                    <Icons.PillCapsule />
-                  </div>
-                  <div>
-                    <h3 className="treatment-name">Fentermina</h3>
-                    <span className="treatment-brands">En todas sus marcas comerciales</span>
-                  </div>
-                </div>
-                <div className="treatment-media-wrap">
-                  <img
-                    src="/images/med-fentermina.jpg"
-                    alt="Comprimido de Fentermina"
-                    className="treatment-product-img"
-                  />
-                </div>
-              </div>
-
-              <ul className="treatment-checklist">
-                <li>
-                  <Icons.CheckCircleSolid />
-                  <span>Disminuye el apetito</span>
-                </li>
-                <li>
-                  <Icons.CheckCircleSolid />
-                  <span>Ayuda a controlar la ingesta calórica</span>
-                </li>
-                <li>
-                  <Icons.CheckCircleSolid />
-                  <span>Opción efectiva para distintos perfiles de pacientes</span>
-                </li>
-              </ul>
-
-              <button
-                type="button"
-                className="btn-treatment-card-cta"
-                onClick={scrollToAgendamiento}
-              >
-                <span>Agendar evaluación médica</span>
-                <Icons.ArrowRight />
-              </button>
-            </div>
-
-            {/* Card 2: Semaglutida */}
-            <div className="treatment-card">
-              <div className="treatment-card-top">
-                <div className="treatment-card-meta">
-                  <div className="treatment-icon-badge">
-                    <Icons.SyringePen />
-                  </div>
-                  <div>
-                    <h3 className="treatment-name">Semaglutida</h3>
-                    <span className="treatment-brands">Ozempic® | Wegovy®</span>
-                  </div>
-                </div>
-                <div className="treatment-media-wrap">
-                  <img
-                    src="/images/med-semaglutida.jpg"
-                    alt="Pluma inyectable de Semaglutida"
-                    className="treatment-product-img"
-                  />
-                </div>
-              </div>
-
-              <ul className="treatment-checklist">
-                <li>
-                  <Icons.CheckCircleSolid />
-                  <span>Aumenta la saciedad</span>
-                </li>
-                <li>
-                  <Icons.CheckCircleSolid />
-                  <span>Ayuda a reducir la ingesta calórica</span>
-                </li>
-                <li>
-                  <Icons.CheckCircleSolid />
-                  <span>Favorece una pérdida de peso sostenida</span>
-                </li>
-                <li>
-                  <Icons.CheckCircleSolid />
-                  <span>Una de las opciones más utilizadas en el control de peso.</span>
-                </li>
-              </ul>
-
-              <button
-                type="button"
-                className="btn-treatment-card-cta"
-                onClick={scrollToAgendamiento}
-              >
-                <span>Agendar evaluación médica</span>
-                <Icons.ArrowRight />
-              </button>
-            </div>
-
-            {/* Card 3: Tirzepatida */}
-            <div className="treatment-card">
-              <div className="treatment-card-top">
-                <div className="treatment-card-meta">
-                  <div className="treatment-icon-badge">
-                    <Icons.SyringePen />
-                  </div>
-                  <div>
-                    <h3 className="treatment-name">Tirzepatida</h3>
-                    <span className="treatment-brands">Mounjaro®</span>
-                  </div>
-                </div>
-                <div className="treatment-media-wrap">
-                  <img
-                    src="/images/med-tirzepatida.jpg"
-                    alt="Pluma inyectable de Tirzepatida"
-                    className="treatment-product-img"
-                  />
-                </div>
-              </div>
-
-              <ul className="treatment-checklist">
-                <li>
-                  <Icons.CheckCircleSolid />
-                  <span>Actúa en múltiples vías hormonales</span>
-                </li>
-                <li>
-                  <Icons.CheckCircleSolid />
-                  <span>Mayor control del apetito</span>
-                </li>
-                <li>
-                  <Icons.CheckCircleSolid />
-                  <span>Pérdida de peso significativa</span>
-                </li>
-                <li>
-                  <Icons.CheckCircleSolid />
-                  <span>Opción para pacientes que requieren un mayor control metabólico.</span>
-                </li>
-              </ul>
-
-              <button
-                type="button"
-                className="btn-treatment-card-cta"
-                onClick={scrollToAgendamiento}
-              >
-                <span>Agendar evaluación médica</span>
-                <Icons.ArrowRight />
-              </button>
-            </div>
-          </div>
-
-          <div className="tratamientos-bottom-cta-banner">
-            <div className="bottom-cta-text">
-              <strong>¿No estás seguro de cuál tratamiento es para ti?</strong>
-              <p>Tu médico especialista evaluará tus antecedentes clínicos y objetivos para recetar la opción más segura y personalizada en tu consulta online.</p>
-            </div>
-            <button
-              type="button"
-              className="btn-navy-pill"
-              onClick={scrollToAgendamiento}
-            >
-              <Icons.Calendar />
-              <span>Evaluar mi caso con un médico</span>
-              <Icons.ArrowRight />
-            </button>
-          </div>
-        </div>
-      </section>
-
-            {/* ================= SECCIÓN DE AGENDAMIENTO ONLINE (RESERVO) ================= */}
+      {/* ================= SECCIÓN DE AGENDAMIENTO ONLINE (RESERVO) ================= */}
       <section id="agendamiento" className="agendamiento-section">
         <div id="agendar" className="anchor-offset" />
         <div className="container">
@@ -879,7 +670,7 @@ export default function App() {
             </div>
             <h2 className="section-title-center">Agenda tu consulta médica online</h2>
             <p className="agendamiento-subheading">
-              Selecciona el profesional, día y horario que mejor se adapte a ti a través de nuestra plataforma oficial. Atención médica personalizada por videollamada y emisión de receta médica digital en todo Chile.
+              Selecciona el profesional, día y horario que mejor se adapte a ti a través de nuestra plataforma oficial. Atención médica personalizada por llamada, videollamada o WhatsApp y emisión de receta médica digital en todo Chile.
             </p>
           </div>
 
@@ -982,6 +773,253 @@ export default function App() {
         </div>
       </section>
 
+      {/* ================= BENEFICIOS SECTION (ICONOS PROFESIONALES) ================= */}
+      <section id="beneficios" className="beneficios-section">
+        <div className="container">
+          <div className="section-eyebrow-center">MÁS QUE UN NÚMERO EN LA BALANZA</div>
+          <h2 className="section-title-center beneficios-title">Beneficios que se sienten en tu día a día.</h2>
+
+          <div className="beneficios-grid">
+            {BENEFICIOS_ITEMS.map((item, idx) => (
+              <div
+                key={idx}
+                className={`beneficio-card ${activeBeneficio === idx ? 'is-active' : ''}`}
+                onMouseEnter={() => setActiveBeneficio(idx)}
+                onMouseLeave={() => setActiveBeneficio(null)}
+                onTouchStart={() => setActiveBeneficio(idx)}
+                onTouchEnd={() => setTimeout(() => setActiveBeneficio(null), 400)}
+                role="button"
+                tabIndex={0}
+                aria-label={`${item.title} ${item.subtitle}`}
+              >
+                <div className="beneficio-icon-circle">
+                  {item.icon}
+                  <span className="beneficio-pulse-ring" aria-hidden="true" />
+                </div>
+                <p className="beneficio-label">
+                  {item.title}
+                  <br />
+                  {item.subtitle}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="section-cta-center">
+            <button
+              type="button"
+              className="btn-navy-pill"
+              onClick={scrollToAgendamiento}
+            >
+              <Icons.Calendar />
+              <span>Agendar mi consulta médica</span>
+              <Icons.ArrowRight />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= TRATAMIENTOS MÉDICOS SECTION ================= */}
+      <section id="tratamientos" className="tratamientos-section">
+        <div className="container">
+          <div className="tratamientos-header">
+            <div className="tratamientos-header-left">
+              <div className="section-eyebrow-left">TRATAMIENTOS MÉDICOS DISPONIBLES</div>
+              <h2 className="section-title-left">
+                Opciones de tratamiento según
+                <br />
+                tus necesidades.
+              </h2>
+            </div>
+            <div className="tratamientos-header-right">
+              <p>
+                Contamos con alternativas farmacológicas aprobadas y ampliamente utilizadas en el manejo del sobrepeso y la obesidad, siempre con indicación médica y seguimiento profesional.
+              </p>
+            </div>
+          </div>
+
+          <div className="tratamientos-cards-grid">
+            {/* Card 1: Fentermina */}
+            <div className="treatment-card">
+              <div className="treatment-card-top">
+                <div className="treatment-card-meta">
+                  <div className="treatment-icon-badge">
+                    <Icons.PillCapsule />
+                  </div>
+                  <div>
+                    <h3 className="treatment-name">Fentermina</h3>
+                    <span className="treatment-brands">Sentis® · Elvenir® · Obexol® · Finapet® · Fentex® · Compulxine® · Duromine®</span>
+                  </div>
+                </div>
+                <div className="treatment-media-wrap">
+                  <img
+                    src="/images/med-fentermina.jpg"
+                    alt="Comprimido de Fentermina"
+                    className="treatment-product-img"
+                  />
+                </div>
+              </div>
+
+              <ul className="treatment-checklist">
+                <li>
+                  <Icons.CheckCircleSolid />
+                  <span>Actúa sobre el sistema nervioso central, reduciendo el apetito.</span>
+                </li>
+                <li>
+                  <Icons.CheckCircleSolid />
+                  <span>Favorece el control de las porciones.</span>
+                </li>
+                <li>
+                  <Icons.CheckCircleSolid />
+                  <span>Facilita la reducción de la ingesta calórica.</span>
+                </li>
+                <li>
+                  <Icons.CheckCircleSolid />
+                  <span>Apoya la pérdida de peso a corto plazo.</span>
+                </li>
+                <li>
+                  <Icons.CheckCircleSolid />
+                  <span>Tratamiento sujeto a evaluación y prescripción médica.</span>
+                </li>
+              </ul>
+
+              <button
+                type="button"
+                className="btn-treatment-card-cta"
+                onClick={scrollToAgendamiento}
+              >
+                <span>Agendar evaluación médica</span>
+                <Icons.ArrowRight />
+              </button>
+            </div>
+
+            {/* Card 2: Semaglutida */}
+            <div className="treatment-card">
+              <div className="treatment-card-top">
+                <div className="treatment-card-meta">
+                  <div className="treatment-icon-badge">
+                    <Icons.SyringePen />
+                  </div>
+                  <div>
+                    <h3 className="treatment-name">Semaglutida</h3>
+                    <span className="treatment-brands">Ozempic® · Wegovy® · Rybelsus®</span>
+                  </div>
+                </div>
+                <div className="treatment-media-wrap">
+                  <img
+                    src="/images/med-semaglutida.jpg"
+                    alt="Pluma inyectable de Semaglutida"
+                    className="treatment-product-img"
+                  />
+                </div>
+              </div>
+
+              <ul className="treatment-checklist">
+                <li>
+                  <Icons.CheckCircleSolid />
+                  <span>Imita la acción de la hormona GLP-1.</span>
+                </li>
+                <li>
+                  <Icons.CheckCircleSolid />
+                  <span>Regula el apetito.</span>
+                </li>
+                <li>
+                  <Icons.CheckCircleSolid />
+                  <span>Aumenta la sensación de saciedad.</span>
+                </li>
+                <li>
+                  <Icons.CheckCircleSolid />
+                  <span>Favorece una pérdida de peso sostenida.</span>
+                </li>
+                <li>
+                  <Icons.CheckCircleSolid />
+                  <span>Tratamiento sujeto a evaluación y prescripción médica.</span>
+                </li>
+              </ul>
+
+              <button
+                type="button"
+                className="btn-treatment-card-cta"
+                onClick={scrollToAgendamiento}
+              >
+                <span>Agendar evaluación médica</span>
+                <Icons.ArrowRight />
+              </button>
+            </div>
+
+            {/* Card 3: Tirzepatida */}
+            <div className="treatment-card">
+              <div className="treatment-card-top">
+                <div className="treatment-card-meta">
+                  <div className="treatment-icon-badge">
+                    <Icons.SyringePen />
+                  </div>
+                  <div>
+                    <h3 className="treatment-name">Tirzepatida</h3>
+                    <span className="treatment-brands">Mounjaro® · Zepbound®</span>
+                  </div>
+                </div>
+                <div className="treatment-media-wrap">
+                  <img
+                    src="/images/med-tirzepatida.jpg"
+                    alt="Pluma inyectable de Tirzepatida"
+                    className="treatment-product-img"
+                  />
+                </div>
+              </div>
+
+              <ul className="treatment-checklist">
+                <li>
+                  <Icons.CheckCircleSolid />
+                  <span>Actúa sobre dos receptores hormonales: GIP y GLP-1.</span>
+                </li>
+                <li>
+                  <Icons.CheckCircleSolid />
+                  <span>Mejora el control del apetito.</span>
+                </li>
+                <li>
+                  <Icons.CheckCircleSolid />
+                  <span>Prolonga la sensación de saciedad.</span>
+                </li>
+                <li>
+                  <Icons.CheckCircleSolid />
+                  <span>Favorece una reducción significativa del peso.</span>
+                </li>
+                <li>
+                  <Icons.CheckCircleSolid />
+                  <span>Tratamiento sujeto a evaluación y prescripción médica.</span>
+                </li>
+              </ul>
+
+              <button
+                type="button"
+                className="btn-treatment-card-cta"
+                onClick={scrollToAgendamiento}
+              >
+                <span>Agendar evaluación médica</span>
+                <Icons.ArrowRight />
+              </button>
+            </div>
+          </div>
+
+          <div className="tratamientos-bottom-cta-banner">
+            <div className="bottom-cta-text">
+              <strong>¿No estás seguro de cuál tratamiento es para ti?</strong>
+              <p>Tu médico especialista evaluará tus antecedentes clínicos y objetivos para recetar la opción más segura y personalizada en tu consulta online.</p>
+            </div>
+            <button
+              type="button"
+              className="btn-navy-pill"
+              onClick={scrollToAgendamiento}
+            >
+              <Icons.Calendar />
+              <span>Evaluar mi caso con un médico</span>
+              <Icons.ArrowRight />
+            </button>
+          </div>
+        </div>
+      </section>
+
 
             {/* ================= ¿CÓMO FUNCIONA? ================= */}
       <section id="como-funciona" className="pasos-section">
@@ -1020,7 +1058,7 @@ export default function App() {
                 </div>
               </div>
               <h3 className="paso-title">Consulta online</h3>
-              <p className="paso-desc">Te evaluamos por videollamada y definimos el plan de tratamiento.</p>
+              <p className="paso-desc">Te evaluamos por telemedicina y definimos el plan de tratamiento.</p>
             </div>
 
             <div className="paso-connector" aria-hidden="true">
@@ -1110,7 +1148,7 @@ export default function App() {
                   </div>
                   <div className="pillar-text">
                     <strong>Control periódico 1 a 1</strong>
-                    <p>Revisiones médicas por videollamada para evaluar tu avance.</p>
+                    <p>Revisiones médicas remotas para evaluar tu avance.</p>
                   </div>
                 </div>
 
