@@ -4,36 +4,16 @@ import React, { useState, useRef, useEffect } from 'react'
  * Isotipo Oficial Halomed (Globo de diálogo digital + Cruz médica redondeada)
  */
 function HalomedIsotipo({ size = 38 }) {
-  const height = Math.round(size * 0.92)
   return (
-    <svg
-      width={size}
-      height={height}
-      viewBox="0 0 120 110"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+    <img
+      src="/images/isotipo-halomed.png"
+      alt=""
       aria-hidden="true"
-    >
-      <defs>
-        <linearGradient
-          id="haloBrandGrad"
-          x1="12"
-          y1="8"
-          x2="108"
-          y2="96"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#2BB4F2" />
-          <stop offset="100%" stopColor="#0096D6" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M60 7C29.2 7 7 25.8 7 50.8C7 64.9 15.1 77.3 27.9 85.1L23.8 100.3C23.1 102.9 25.7 104.9 28 103.6L45.6 93.7C50.2 94.6 55 95 60 95C90.8 95 113 76.2 113 50.8C113 25.8 90.8 7 60 7Z"
-        fill="url(#haloBrandGrad)"
-      />
-      <rect x="52" y="30.5" width="16" height="41" rx="8" fill="#FFFFFF" />
-      <rect x="39.5" y="43" width="41" height="16" rx="8" fill="#FFFFFF" />
-    </svg>
+      width={size}
+      height={size}
+      className="halomed-isotipo-img"
+      style={{ width: size, height: size }}
+    />
   )
 }
 
@@ -458,11 +438,11 @@ export default function App() {
       <header className={`navbar ${isScrolled ? 'is-scrolled' : 'is-transparent'}`}>
         <div className="container navbar-inner">
           <a href="#inicio" className="brand-logo" aria-label="Halomed Telemedicina">
-            <HalomedIsotipo size={36} />
-            <div className="brand-wordmark-wrap">
-              <span className="brand-wordmark">HALOMED</span>
-              <span className="brand-subword">TELEMEDICINA</span>
-            </div>
+            <img
+              src="/images/logo-halomed.png"
+              alt="Halomed Telemedicina"
+              className="brand-logo-img"
+            />
           </a>
 
           <nav className="nav-links" aria-label="Navegación principal">

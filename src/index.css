@@ -95,6 +95,19 @@ button {
   user-select: none;
 }
 
+.brand-logo-img {
+  display: block;
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.halomed-isotipo-img {
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .brand-wordmark-wrap {
   display: flex;
   flex-direction: column;
@@ -2187,6 +2200,11 @@ html, body {
     flex-shrink: 0;
   }
 
+  .brand-logo-img {
+    height: 30px;
+    width: auto;
+  }
+
   .brand-logo svg {
     width: 26px !important;
     height: 24px !important;
@@ -2797,6 +2815,10 @@ html, body {
 
   .brand-wordmark {
     font-size: 14.5px;
+  }
+
+  .brand-logo-img {
+    height: 26px;
   }
 
   .navbar .btn-navy-pill {
